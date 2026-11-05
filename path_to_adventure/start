@@ -10,7 +10,7 @@ cleanup() {
       sudo unlink "$globaldir"
     fi
     if [ -n "$merged" ]; then
-        if [ -n "$(mount | awk '$3 == merged' merged='$merged')" ]; then
+        if [ -n "$(mount | awk '$3 == merged' merged=$merged)" ]; then
             sudo umount -l "$merged" && sudo rm -rf "$merged" "$workdir" "$upperdir"
         else
             sudo rmdir "$merged" && sudo rm -rf "$workdir" "$upperdir"

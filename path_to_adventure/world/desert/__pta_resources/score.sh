@@ -106,9 +106,9 @@ You wasted precious time touching watering holes that
 only SEEMED to be there. You died of thirst, and the husk
 of your body was devoured by the desert.
 
-                        ${BOLD}GAME OVER${RESET}
+                        **GAME OVER**
 
-Type ${BOLD}exit${RESET} and press ${BOLD}[Enter]${RESET}
+Type `exit` and press `[Enter]`
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 EOF
 }

@@ -4,11 +4,8 @@ function dbg {
     echo $@
 }
 
-
-BOLD=$'\e[1;31m'
-RESET=$'\e[0m'
-
 source $DIR/.lib/utils.sh
+
 export CHEST=$WORLD/cottage/
 CAVE=$FOREST/cave
 DESERT=$WORLD/desert
@@ -47,9 +44,9 @@ You've put a bear in your treasure chest!
 It eats all your points: -$SCORE Points!
 And then it eats you!
 
-                        ${BOLD}GAME OVER${RESET}
+                        **GAME OVER**
 
-Type ${BOLD}exit${RESET} and press ${BOLD}[Enter]${RESET}
+Type :::exit::: and press :::[Enter]:::
 /\\/\\/\\/\\/\\/\\/\\/\\/\\/\\/\\/\\/\\/\\/\\/\\/\\/\\/\\/\\
 EOF
 }
@@ -63,7 +60,7 @@ function print_you_win {
 
 You are the greatest terminal jockey in all the land! Congratulations!
 
-Type ${BOLD}exit${RESET} and press ${BOLD}[Enter]${RESET}
+Type :::exit::: and press :::[Enter]:::
 
 EOF
 }

@@ -17,19 +17,22 @@ my $use_color = $color eq 'always' ? 1
 
 
 # Defaults, overridable from the environment
-my $BOLD     = $ENV{BOLD}     // "\e[1;31m";
-my $EMPHASIS = $ENV{EMPHASIS} // "\e[3;33m";
-my $CODE     = $ENV{CODE}     // "\e[0;32m";
-my $RESET    = $ENV{RESET}    // "\e[0m";
+my $BOLD      = $ENV{BOLD}      // "\e[1;31m";
+my $EMPHASIS  = $ENV{EMPHASIS}  // "\e[3;33m";
+my $CODE      = $ENV{CODE}      // "\e[0;32m";
+my $UNDERLINE = $ENV{UNDERLINE} // "\e[4;36m";
+my $RESET     = $ENV{RESET}     // "\e[0m";
 
 $| = 1;                         # don't buffer output when piped
 print $RESET if $use_color;     # reset terminal state at the start
 
 while (my $line = <>) {
     if ($use_color) {
-        $line =~ s/\*\*(?=\S)(.+?)(?<=\S)\*\*/${BOLD}$1${RESET}/g;
-        $line =~ s/\*(?=\S)(.+?)(?<=\S)\*/${EMPHASIS}$1${RESET}/g;
-        $line =~ s/`(?=\S)(.+?)(?<=\S)`/${CODE}$1${RESET}/g;
+        $line =~ s/\*\*(?=\S)(.+?)(?<=\S)\*\*/${BOLD}$1${RESET}/g;  # **BOLD**
+        $line =~ s/\*(?=\S)(.+?)(?<=\S)\*/${EMPHASIS}$1${RESET}/g;  # *EMPHASIS*
+        $line =~ s/__(?=\S)(.+?)(?<=\S)__/${UNDERLINE}$1${RESET}/g; # __UNDERLINE__
+        $line =~ s/`(?=\S)(.+?)(?<=\S)`/${CODE}$1${RESET}/g;        # `code`
+        $line =~ s/:::(?=\S)(.+?)(?<=\S):::/${CODE}$1${RESET}/g;    # :::code:::
     }
     print $line;
 }

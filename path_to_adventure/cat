@@ -13,7 +13,7 @@
 
 fast=0
 [[ "$(basename $0)" == "tinymd" ]] && fast=1
-pause_time=${pause_time:-0.2}
+pause_duration=${pause_duration:-0.2}
 
 
 export BOLD=${BOLD:-$'\e[1;31m'}
@@ -31,7 +31,7 @@ printf '%s' "$RESET"
 while IFS= read -r ln <&3; do
   printf '%s\n' "$ln"
   if (( ! fast )); then
-      if IFS= read -rsn1 -t ${pause_time} key < /dev/tty; then
+      if IFS= read -rsn1 -t ${pause_duration} key < /dev/tty; then
           if [[ -z $key ]]; then
               fast=1
           fi

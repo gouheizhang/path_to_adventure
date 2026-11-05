@@ -25,8 +25,8 @@ function setup_catacombs {
     if [ $answer -ge 1 ] && [ $answer -le 415 ]; then
         cat << EOF > $CATACOMBS/$answer/treasure_$answer
 Here is your treasure:
-  QUOTE: "Selfies are a lot sadder if you think of them as Alone-ies" 
-  SOURCE: Uninspirational
+  *QUOTE*: "Selfies are a lot sadder if you think of them as Alone-ies" 
+  *SOURCE*: Uninspirational
 EOF
     else
         echo "SETUP FAILURE!!!! THIS SHOULDN'T HAPPEN!!!"

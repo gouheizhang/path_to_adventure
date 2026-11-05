@@ -42,7 +42,7 @@ preexec_functions+=(ruins-safety-check)
 
 is-game-over () {
     if __pta_is_game_over && [[ "$@" != "exit" ]]; then
-        echo "The Game is OVER. Type ${BOLD}exit${RESET} and press ${BOLD}[ENTER]${RESET}"
+        echo "The Game is OVER. Type :::exit::: and press :::[ENTER]:::"
         return 1
     else
         return 0
