@@ -8,6 +8,7 @@ FROM quay.io/toolbx/ubuntu-toolbox:22.04
 # Make sure the needed software is installed
 RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y \
         sudo \
+        perl-base \
         man-db \
         nano \
         vim \

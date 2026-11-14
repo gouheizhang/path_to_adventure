@@ -6,10 +6,6 @@ __pta_ruins_test_imported="defined"
 
 RUINS="$WORLD/desert/ruins"
 
-function __pta_touch_wateringhole {
-    touch $(ls -t "$ruins/wateringhole"* | tail -n1)
-}
-
 function test_ruins_treasure {
     CHEST="$WORLD/cottage/treasure_chest"
     mkdir -p "$CHEST"

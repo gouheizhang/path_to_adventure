@@ -15,6 +15,11 @@ function __pta_check_safe_for_tests {
         if grep -q "/containers" /proc/self/mountinfo; then
             return 0
         fi
+        # OR
+        # Am I running in a disposable DIR, like in a CI pipeline
+        if [[ -n "$PTA_TEST_SANDBOX" ]]; then
+            return 0
+        fi
     fi
     return 1
 }
@@ -29,7 +34,7 @@ function __pta_test_add_test {
 function __pta_print_test {
     local test="$1"
     local result="$2"
-    local pad="..............................."
+    local pad="..........................................."
     local column_width=${#pad}
     printf '%s ' "$test"
     printf '%.*s' $(( column_width - ${#test} )) $pad
@@ -37,7 +42,7 @@ function __pta_print_test {
 }
 
 function __pta_run_tests {
-    __pta_check_safe_for_tests || exit
+    __pta_check_safe_for_tests || return 1
     local pass=${__PTA_TEST_PASS:-$'\e[32mP\e[0m'}
     local fail=${__PTA_TEST_FAIL:-$'\e[31mF\e[0m'}
     declare -a failed_tests=()
@@ -49,7 +54,7 @@ function __pta_run_tests {
         fi
         __pta_print_test "${test}" "$disp"
     done     
-    echo "${failed_tests[@]}"
+    return ${#failed_tests[@]}
 }
 
 function __pta_test_points_for {

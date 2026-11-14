@@ -1,13 +1,17 @@
 #!/bin/bash
 
+# If you're not running in a terminal, just use regular cat
+[[ ! -t 1 ]] && exec realcat "$@"
+
 # Do some very simple markdown-esque formatting and print
 # one line at a time with a little delay. This is useful in
 # my path_to_adventure games.
 #
 # Formatting:
 # **BOLD**
-# `CODE`
+# `CODE` or :::CODE:::
 # *EMPHASIS*
+# __UNDERLINE__
 # Regular text is reset with $RESET
 
 
@@ -19,6 +23,7 @@ pause_duration=${pause_duration:-0.2}
 export BOLD=${BOLD:-$'\e[1;31m'}
 export EMPHASIS=${EMPHASIS:-$'\e[3;33m'}
 export CODE=${CODE:-$'\e[0;32m'}
+export UNDERLINE=${UNDERLINE:-$'\e[4;36m'}
 export RESET=${RESET:-$'\e[0m'}
 
 

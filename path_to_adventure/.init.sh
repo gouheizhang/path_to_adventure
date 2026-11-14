@@ -11,7 +11,7 @@ export RESOURCES="${RESOURCES:-$DIR/resources}"
 mkdir -p "$RESOURCES"
 
 # Our `cat` is not the `realcat`
-ln -s "$(command -v cat)" "$DIR/realcat"
+ln -sf "$(PATH=/usr/bin:/bin command -v cat)" "$DIR/realcat"
 
 export BOLD=$'\e[1;31m'
 export EMPHASIS=$'\e[3;1;33m'

@@ -27,6 +27,7 @@ export PRINTING_FUNCTIONS
 BEAR_IN_CHEST=0
 WRONG_WATERINGHOLE=0
 SCORE=0
+TOTAL_POSSIBLE=0
 
 
 function score_all {
@@ -68,9 +69,14 @@ EOF
 function calculate_total {
     SCORE=0
     for p in "${ITEMS[@]}"; do
-        SCORE=$((SCORE + p))
+        ((SCORE += p))
     done
-    echo $SCORE > $RESOURCES/current_score
+    echo -n $SCORE > $RESOURCES/current_score
+    TOTAL_POSSIBLE=0
+    for possible_points in "${POSSIBLE_POINTS[@]}"; do
+        (( total_possible += possible_points ))
+    done
+    echo -n $TOTAL_POSSIBLE > $RESOURCES/total_possible
 }
 
 
@@ -82,6 +88,7 @@ function generic_print_function {
         printf "%9s: Unfinished\n" "${key^^}"
     fi
 }
+
 
 function print_score {
     echo ""
@@ -111,7 +118,7 @@ function print_score {
 
 function handle_endgame {
     if ! __pta_is_game_over; then
-        if [[ $SCORE -ge 32 ]]; then
+        if [[ $SCORE -ge $TOTAL_POSSIBLE ]]; then
             print_you_win
             exit
         fi
@@ -150,7 +157,7 @@ score_all
 if [[ $score_only == "on" ]]; then
     echo -n $SCORE
 elif [[ $possible_only == "on" ]]; then
-    echo POSSIBLE
+    echo -n $TOTAL_POSSIBLE
 elif ! __pta_is_game_over; then
     print_score
 fi

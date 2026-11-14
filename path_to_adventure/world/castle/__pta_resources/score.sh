@@ -61,7 +61,7 @@ SCORING_FUNCTIONS+=(score_castle)
 
 
 function score_library {
-    CHEST=/World/cottage/treasure_chest
+    CHEST="$WORLD"/cottage/treasure_chest
     local answer=$(realcat $RESOURCES/World/castle/library/riddle_answer)
     if [[ -e "$CHEST"/treasure_$answer ]]; then
         ITEMS[library]=6

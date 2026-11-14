@@ -2,7 +2,7 @@
 ##  PRECMD FUNCTIONS HAPPEN BEFORE THE PROMPT IS SHOWN  ##
 ##########################################################
 function bear-in-chest {
-    if [[ -e "/World/cottage/treasure_chest/bear" ]]; then
+    if [[ -e "$WORLD/cottage/treasure_chest/bear" ]]; then
         score
     fi 
 }    
