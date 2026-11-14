@@ -32,6 +32,8 @@ EOF
         echo "SETUP FAILURE!!!! THIS SHOULDN'T HAPPEN!!!"
         echo "Answer $answer, is apparently not between 1 and 415"
     fi
+    mkdir -p "$RESOURCES/World/castle/library"
+    echo -n $answer > "$RESOURCES/World/castle/library/riddle_answer"
 }
 setup_catacombs
 

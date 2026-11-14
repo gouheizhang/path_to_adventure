@@ -30,15 +30,12 @@
 # =============================================================================
 
 export FOREST=$WORLD/forest
-export GLEN=$FOREST/.hidden_glen
 
 # ITEMS
 ITEMS[forest]=0
-ITEMS[glen]=0
 
 # POSSIBLE_POINTS
 POSSIBLE_POINTS[forest]=4
-POSSIBLE_POINTS[glen]=8
 
 # SCORING_FUNCTIONS
 function score_forest {
@@ -47,21 +44,13 @@ function score_forest {
     fi
 }
 
-function score_glen {
-    if [[ -e "$GLEN/elkimer" ]] && 
-       [[ -e "$CHEST/.treasure_glen" ]]; then
-        ITEMS[glen]=8
-    fi
-}
 
 SCORING_FUNCTIONS+=(score_forest)
-SCORING_FUNCTIONS+=(score_glen)
 
 
 # PRINTING_FUNCTIONS: Print point summaries
 function print_forest {
     [[ ${ITEMS[forest]} -ne 0 ]] && echo " FOREST Bonus!: ${ITEMS[forest]} Points"
-    [[ ${ITEMS[glen]} -ne 0 ]] && echo "HIDDEN GLEN: ${ITEMS[glen]} Points" || echo "...Hmmm...Did you search everywhere?"
 }
 PRINTING_FUNCTIONS[forest]=print_forest
 

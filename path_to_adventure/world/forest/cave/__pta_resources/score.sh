@@ -49,10 +49,14 @@ POSSIBLE_POINTS[cave]=4
 # SCORING_FUNCTIONS
 
 function score_cave {
-    if [[ -f "$CHEST/treasure_cave" ]] &&
-       [[ ! -d "$CAVE" ]]; then
-        ITEMS[cave]=2
+    local total=0
+    if [[ -f "$CHEST/treasure_cave" ]]; then
+        total=2
     fi
+    if [[ ! -d "$CAVE" ]]; then
+        (( total += 2 ))
+    fi
+    ITEMS[cave]=$total
 }
 
 function bear_in_treasure_chest {

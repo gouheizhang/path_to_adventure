@@ -20,7 +20,7 @@ function dbg {
 
 
 # Load each phase's scripts
-function __pta_load_phase { # phase: score|setup|preexec
+function __pta_load_phase { # phase: score|setup|preexec|tests
     local phase="$1"
     local script
     dbg "Loading scripts for phase: ${phase}"

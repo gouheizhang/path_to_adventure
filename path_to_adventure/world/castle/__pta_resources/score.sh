@@ -61,11 +61,10 @@ SCORING_FUNCTIONS+=(score_castle)
 
 
 function score_library {
-    if [[ ${ITEMS[castle]} -ne 0 ]]; then 
-        local answer=$(grep Mimir $LIBRARY/*txt* | wc -l)
-        if [[ -e "$CHEST/treasure_${answer}" ]]; then
-            ITEMS[library]=6
-        fi
+    CHEST=/World/cottage/treasure_chest
+    local answer=$(realcat $RESOURCES/World/castle/library/riddle_answer)
+    if [[ -e "$CHEST"/treasure_$answer ]]; then
+        ITEMS[library]=6
     fi
 }
 SCORING_FUNCTIONS+=(score_library)

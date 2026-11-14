@@ -43,15 +43,19 @@ export RUINS=$DESERT/ruins
 ITEMS[ruins]=0
 
 # POSSIBLE_POINTS
-POSSIBLE_POINTS[ruins]=3
+POSSIBLE_POINTS[ruins]=4
 
 # SCORING_FUNCTIONS
 
 function score_ruins {
-    if [[ -e "$CHEST/.treasure_ruins" ]] && 
-       [[ ! "$(ls $RUINS/*skeleton* 2>/dev/null)" ]]; then
-        ITEMS[ruins]=3
+    local total
+    if [[ -e "$CHEST/.treasure_ruins" ]]; then
+        total=2
     fi
+    if [[ ! "$(ls $RUINS/*skeleton* 2>/dev/null)" ]]; then
+        (( total += 2 ))
+    fi
+    ITEMS[ruins]=$total
 }
 SCORING_FUNCTIONS+=(score_ruins)
 

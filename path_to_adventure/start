@@ -29,4 +29,11 @@ sudo mount -t overlay -o rw,lowerdir="$pta",upperdir="$upperdir",workdir="$workd
 
 
 cd "$merged"
-bash --init-file .init.sh -i
+
+if [[ "X${1}" == "Xtest" ]]; then
+    echo "======TESTING====="
+    export PTA_DEBUG=true 
+    bash --init-file .tests-init.sh -i
+else
+    bash --init-file .init.sh -i
+fi
