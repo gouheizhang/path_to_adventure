@@ -49,11 +49,14 @@ POSSIBLE_POINTS[castle]=3
 POSSIBLE_POINTS[library]=6
 
 # SCORING_FUNCTIONS
+function is_castle_open {
+    [[ -r "$LIBRARY" ]] && 
+    [[ -w "$LIBRARY" ]] && 
+    [[ -x "$LIBRARY" ]]
+}
 
 function score_castle {
-    if [[ -r "$LIBRARY" ]] && 
-       [[ -w "$LIBRARY" ]] && 
-       [[ -x "$LIBRARY" ]]; then
+    if is_castle_open; then
        ITEMS[castle]=3
     fi
 }
@@ -61,10 +64,12 @@ SCORING_FUNCTIONS+=(score_castle)
 
 
 function score_library {
-    CHEST="$WORLD"/cottage/treasure_chest
-    local answer=$(realcat $RESOURCES/World/castle/library/riddle_answer)
-    if [[ -e "$CHEST"/treasure_$answer ]]; then
-        ITEMS[library]=6
+    if is_castle_open; then
+        local CHEST="$WORLD"/cottage/treasure_chest
+        local answer=$(cat $RESOURCES/World/castle/library/riddle_answer)
+        if [[ -e "$CHEST"/treasure_$answer ]]; then
+            ITEMS[library]=6
+        fi
     fi
 }
 SCORING_FUNCTIONS+=(score_library)
