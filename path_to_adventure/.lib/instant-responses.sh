@@ -16,7 +16,7 @@ function auto_readme {
         LAST_COMMAND=$(HISTTIMEFORMAT= history 1 | sed -E "s/[ ]*[0-9]+[ ]*([^ ]+).*/\1/")
         if [[ "$LAST_COMMAND" == "cd" ]] 2>/dev/null; then
             if [[ -e ./README ]]; then
-                realcat ./README
+                cat ./README
             fi
         fi
     fi
@@ -42,7 +42,7 @@ preexec_functions+=(ruins-safety-check)
 
 is-game-over () {
     if __pta_is_game_over && [[ "$@" != "exit" ]]; then
-        echo "The Game is OVER. Type :::exit::: and press :::[ENTER]:::"
+        cat <(echo "The Game is OVER. Type :::exit::: and press :::[ENTER]:::")
         return 1
     else
         return 0

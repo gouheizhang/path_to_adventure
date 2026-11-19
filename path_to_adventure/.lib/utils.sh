@@ -17,6 +17,8 @@ fi
 function dbg {
     echo $@ >>$PTA_DEBUG_OUTPUT
 }
+export PTA_DEBUG_OUTPUT
+export -f dbg
 
 
 # Load each phase's scripts
@@ -29,7 +31,7 @@ function __pta_load_phase { # phase: score|setup|preexec|tests
         dbg "Script ${script} loaded"
     done
 }
-
+export -f __pta_load_phase
 
 # This function checks the score now and compares it to a previous score
 # It returns 0 if the score went up, and 1 if it didn't
@@ -53,7 +55,7 @@ __pta_prev_points() {
         echo 0 > "$RESOURCES/prev_points"
         prev_points=0
     else
-        prev_points=$(realcat "$RESOURCES/prev_points")
+        prev_points=$(cat "$RESOURCES/prev_points")
     fi
     echo $prev_points
 }
@@ -71,6 +73,7 @@ __pta_style-score() {
 function __pta_game_over {
     touch $RESOURCES/game_over
 }
+export -f __pta_game_over
 
 function __pta_is_game_over {
     if [[ -e "$RESOURCES/game_over" ]]; then
@@ -78,3 +81,4 @@ function __pta_is_game_over {
     fi
     return 1
 }
+export -f __pta_is_game_over

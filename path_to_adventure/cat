@@ -1,8 +1,7 @@
 #!/bin/bash
 
 # If you're not running in a terminal, just use regular cat
-[[ ! -t 1 ]] && exec realcat "$@"
-
+[[ ! -t 1 ]] && exec "$(PATH=/usr/bin:/bin command -v cat)" "$@" 
 # Do some very simple markdown-esque formatting and print
 # one line at a time with a little delay. This is useful in
 # my path_to_adventure games.
@@ -16,7 +15,6 @@
 
 
 fast=0
-[[ "$(basename $0)" == "tinymd" ]] && fast=1
 pause_duration=${pause_duration:-0.2}
 
 
